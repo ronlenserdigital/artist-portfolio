@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | [Artist Name]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Lato:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-700:#1d4ed8;--blue-800:#1e40af;--red-600:#dc2626;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-300:#d1d5db;--gray-800:#1f2937;--gray-900:#111827;
+  --julius:'Julius Sans One',sans-serif;
+  --merri:'Merriweather',serif;
+  --lato:'Lato',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--gray-50);font-family:var(--lato);color:var(--gray-800);overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(249,250,251,0.97);border-bottom:1px solid var(--gray-200);transition:box-shadow 0.3s}
+.nav-left{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.nav-eye-wrap{width:48px;height:48px;border:1px solid #555;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;transition:transform 0.5s ease}
+.nav-eye-wrap:hover{transform:scale(1.1)}
+.nav-logo-svg{height:28px;display:flex;align-items:center}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-search-input{padding:8px;font-size:17px;font-family:var(--merri);border:none;background:transparent;outline:none;color:var(--gray-800);display:none}
+@media(min-width:768px){.nav-search-input{display:block}}
+.nav-burger{font-family:var(--julius);font-size:14px;padding:8px 12px;border:3px solid var(--gray-800);background:none;cursor:pointer;letter-spacing:0.05em;color:var(--gray-800);display:flex;align-items:center;gap:6px;transition:background 0.2s,color 0.2s,border-color 0.2s}
+.nav-burger:hover{background:var(--red-600);color:#fff;border-color:var(--red-600)}
+/* SLIDE MENU */
+#slide-menu{position:fixed;top:0;right:-300px;width:260px;height:100vh;background:var(--gray-800);z-index:300;transition:right 0.35s ease;display:flex;flex-direction:column;padding-top:16px;overflow-y:auto}
+#slide-menu.open{right:0}
+.menu-close{align-self:flex-end;margin:0 18px 14px;background:none;border:none;color:var(--gray-300);font-size:30px;cursor:pointer;line-height:1}
+.menu-close:hover{color:#fff}
+#slide-menu ul{list-style:none}
+#slide-menu ul li a{display:block;padding:18px 20px;font-family:var(--julius);font-size:14px;letter-spacing:0.06em;color:var(--gray-300);text-decoration:none;transition:background 0.2s,color 0.2s}
+#slide-menu ul li a:hover{background:var(--red-600);color:#fff}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:250}
+#overlay.open{display:block}
+/* HERO */
+.hero{position:relative;width:100%;height:100vh;overflow:hidden}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+/* BLUE BAND */
+.blue-band{background:var(--blue-700);color:var(--gray-300);font-family:var(--merri);font-size:clamp(16px,2vw,22px);padding:24px;text-align:center;line-height:1.65}
+.blue-band a{color:#fff;font-weight:700;text-decoration:none}
+.blue-band a:hover{text-decoration:underline}
+/* GRADIENT */
+.gradient-band{height:48px;background:linear-gradient(to bottom,var(--blue-700),var(--gray-50))}
+/* ENTHEON */
+.entheon-section{background:var(--gray-50);padding-bottom:40px}
+.entheon-heading{font-family:var(--julius);font-size:clamp(20px,3vw,30px);text-align:center;padding:24px 16px;margin-top:24px;color:var(--gray-800);letter-spacing:0.04em}
+.entheon-video-wrap{max-width:1280px;margin:24px auto;padding:0 8px;overflow:hidden}
+.entheon-video-wrap canvas{width:100%;display:block;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.entheon-photo-wrap{padding:0 8px;max-width:1280px;margin:24px auto;text-align:center}
+.chapel-placeholder{width:100%;min-height:340px;max-height:80vh;background:#07091a;display:block;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.chapel-placeholder svg{position:absolute;inset:0;width:100%;height:100%}
+.chapel-caption{font-family:var(--lato);font-style:italic;font-size:12px;color:#666;text-align:center;padding:10px 0}
+/* SECTION HEADING */
+.section-heading{font-family:var(--julius);font-size:clamp(20px,3vw,30px);text-align:center;padding:48px 16px 16px;margin-top:48px;letter-spacing:0.04em;color:var(--gray-800)}
+/* ART GRIDS */
+.art-grid-wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 8px}
+.art-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+@media(min-width:1024px){.art-grid{grid-template-columns:repeat(4,1fr)}}
+.art-tile{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4;background:#0a0a14}
+.art-tile-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.art-tile-placeholder svg{width:100%;height:100%}
+.art-tile-label{position:absolute;bottom:0;left:0;right:0;padding:24px 12px 14px;background:linear-gradient(to top,rgba(0,0,0,0.75) 0%,transparent 100%);font-family:var(--merri);font-style:italic;font-size:13px;color:#fff;text-align:center;opacity:0;transition:opacity 0.35s}
+.art-tile:hover .art-tile-label{opacity:1}
+/* TOOL tiles square */
+.tool-tile{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:1;background:#08080f}
+.tool-tile-label{position:absolute;bottom:0;left:0;right:0;padding:24px 12px 14px;background:linear-gradient(to top,rgba(0,0,0,0.75) 0%,transparent 100%);font-family:var(--merri);font-style:italic;font-size:13px;color:#fff;text-align:center;opacity:0;transition:opacity 0.35s}
+.tool-tile:hover .tool-tile-label{opacity:1}
+/* TESTIMONIALS */
+.testimonials-wrap{max-width:1280px;margin:8px auto 0;padding:8px}
+.testimonials-grid{display:grid;grid-template-columns:1fr;gap:8px;align-items:end}
+@media(min-width:1024px){.testimonials-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.testimonial-card{background:var(--blue-700);box-shadow:0 10px 30px rgba(0,0,0,0.15);color:var(--gray-100);padding:24px;display:flex;flex-direction:column;justify-content:center}
+.testimonial-quote{font-family:var(--merri);font-weight:300;font-style:italic}
+.testimonial-quote.large{font-size:clamp(28px,5vw,48px)}
+.testimonial-quote.normal{font-size:clamp(16px,1.8vw,20px)}
+.testimonial-author{font-size:clamp(18px,2vw,22px);margin-top:8px;color:#fff}
+.testimonial-role{font-size:14px;color:var(--gray-200);margin-top:4px;font-style:italic}
+/* NEWSLETTER */
+.newsletter-band{background:var(--gray-300);padding:16px;margin-top:36px;text-align:center;font-family:var(--merri);font-size:14px;color:var(--gray-800)}
+.newsletter-band form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.newsletter-band input[type="email"]{padding:10px 16px;font-family:var(--lato);font-size:15px;border:1px solid #9ca3af;background:#fff;outline:none;min-width:240px}
+.newsletter-band button{padding:10px 24px;background:var(--blue-700);color:#fff;border:none;font-family:var(--julius);font-size:13px;letter-spacing:0.06em;cursor:pointer;transition:background 0.2s}
+.newsletter-band button:hover{background:var(--blue-800)}
+/* FOOTER */
+footer{background:var(--gray-800);padding:24px 0;margin-top:auto}
+.footer-grid{display:block;color:var(--gray-100);font-size:15px}
+@media(min-width:768px){.footer-grid{display:grid;grid-template-columns:repeat(3,1fr)}}
+.footer-col{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center}
+.footer-eye-wrap{width:128px;height:128px;border:1px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform 0.5s ease}
+.footer-eye-wrap:hover{transform:scale(1.1)}
+.footer-social{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:16px;align-items:center}
+.footer-social a svg{width:28px;height:28px;fill:var(--gray-300);transition:fill 0.2s,transform 0.4s;display:block}
+.footer-social a:hover svg{fill:#fff;transform:scale(1.1)}
+.footer-links{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px}
+.footer-links a{color:var(--gray-300);text-decoration:none;font-size:14px;transition:color 0.2s}
+.footer-links a:hover{color:#fff}
+.footer-copy{font-size:13px;color:var(--gray-300);margin-top:8px;line-height:1.6}
+.desktop-only{display:none}
+@media(min-width:768px){.desktop-only{display:flex}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="/" class="nav-left">
+    <div class="nav-eye-wrap">
+      <svg width="38" height="38" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="36" fill="none" stroke="#444" stroke-width="1.2"/>
+        <ellipse cx="40" cy="40" rx="36" ry="18" fill="none" stroke="#444" stroke-width="1.2"/>
+        <circle cx="40" cy="40" r="9" fill="#444"/>
+        <circle cx="40" cy="40" r="3.5" fill="#f9fafb"/>
+        <line x1="4" y1="40" x2="76" y2="40" stroke="#444" stroke-width="0.8"/>
+      </svg>
+    </div>
+    <div class="nav-logo-svg">
+      <svg width="130" height="26" viewBox="0 0 340 56" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="42" font-family="'Julius Sans One',sans-serif" font-size="40" fill="#1f2937" letter-spacing="3">[ARTIST]</text>
+      </svg>
+    </div>
+  </a>
+  <div class="nav-right">
+    <input class="nav-search-input" type="search" placeholder="Search" aria-label="Search"/>
+    <button class="nav-burger" id="menuBtn" aria-label="Open menu">&#9776; Menu</button>
+  </div>
+</nav>
+
+<div id="overlay"></div>
+<nav id="slide-menu" aria-label="Main navigation">
+  <button class="menu-close" id="menuClose" aria-label="Close menu">&times;</button>
+  <ul>
+    <li><a href="#">Art</a></li>
+    <li><a href="#">Writings</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">News</a></li>
+    <li><a href="#">Events</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Sanctuary</a></li>
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">Search</a></li>
+    <li><a href="#">Use of Art</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+</section>
+
+<div class="blue-band">
+  Mystic Visionary Artist, co-founder of <a href="#">Sanctuary</a>, with my wife, artist <a href="#">[Partner Name]</a>.
+</div>
+
+<div class="gradient-band"></div>
+
+<section class="entheon-section">
+  <h2 class="entheon-heading">Entheon:<br>Sanctuary of Visionary Art</h2>
+  <div class="entheon-video-wrap">
+    <canvas id="entheonCanvas" height="420"></canvas>
+  </div>
+  <div class="entheon-photo-wrap">
+    <div class="chapel-placeholder" style="min-height:400px;">
+      <svg viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="cg" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#050510" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="500" fill="#07091a"/>
+        <rect width="1200" height="500" fill="url(#cg)"/>
+        <path d="M320 500 L320 240 Q600 20 880 240 L880 500 Z" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.28"/>
+        <path d="M400 500 L400 260 Q600 60 800 260 L800 500 Z" fill="none" stroke="#c9a96e" stroke-width="0.6" opacity="0.16"/>
+        <g transform="translate(600,270)" stroke="#c9a96e" fill="none" opacity="0.38">
+          <circle r="130" stroke-width="0.7"/>
+          <circle r="82" stroke-width="0.9"/>
+          <circle r="40" stroke-width="1.3"/>
+          <polygon points="0,-112 97,56 -97,56" stroke-width="0.9"/>
+          <polygon points="0,112 97,-56 -97,-56" stroke-width="0.9"/>
+          <line x1="-130" y1="0" x2="130" y2="0" stroke-width="0.4"/>
+          <line x1="0" y1="-130" x2="0" y2="130" stroke-width="0.4"/>
+        </g>
+        <text x="600" y="480" text-anchor="middle" font-family="'Julius Sans One',sans-serif" font-size="13" fill="#c9a96e" opacity="0.45" letter-spacing="5">CHAPEL OF SACRED MIRRORS</text>
+      </svg>
+    </div>
+    <p class="chapel-caption">Chapel of Sacred Mirrors, Entheon, 2021</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-heading">Recent Works</h2>
+  <div class="art-grid-wrap" style="margin-top:8px;">
+    <div class="art-grid">
+      <div class="art-tile">
+        <div class="art-tile-placeholder">
+          <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="400" fill="#0c0f1e"/>
+            <g transform="translate(150,200)" stroke="#c9603a" fill="none" opacity="0.6">
+              <circle r="130" stroke-width="0.6"/><circle r="85" stroke-width="0.9"/><circle r="45" stroke-width="1.3"/><circle r="16" stroke-width="2"/>
+              <polygon points="0,-115 99.6,57.5 -99.6,57.5" stroke-width="0.8"/>
+              <polygon points="0,115 99.6,-57.5 -99.6,-57.5" stroke-width="0.8"/>
+              <line x1="-130" y1="0" x2="130" y2="0" stroke-width="0.4"/>
+              <line x1="0" y1="-130" x2="0" y2="130" stroke-width="0.4"/>
+            </g>
+            <ellipse cx="150" cy="195" rx="14" ry="18" fill="#ff6030" opacity="0.6"/>
+            <ellipse cx="150" cy="195" rx="6" ry="8" fill="#ffe0a0" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="art-tile-label">Green Hand, 2023</div>
+      </div>
+      <div class="art-tile">
+        <div class="art-tile-placeholder">
+          <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="400" fill="#0a0e1c"/>
+            <g transform="translate(150,200)" stroke="#4a9aba" fill="none" opacity="0.55">
+              <circle r="130" stroke-width="0.5"/><circle r="80" stroke-width="0.9"/><circle r="40" stroke-width="1.3"/>
+              <line x1="-130" y1="0" x2="130" y2="0" stroke-width="0.3"/>
+              <line x1="0" y1="-130" x2="0" y2="130" stroke-width="0.3"/>
+              <polygon points="0,-110 95.3,55 -95.3,55" stroke-width="0.8"/>
+              <polygon points="0,110 95.3,-55 -95.3,-55" stroke-width="0.8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="art-tile-label">Pillar of Awareness, 2023</div>
+      </div>
+      <div class="art-tile">
+        <div class="art-tile-placeholder">
+          <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="400" fill="#080f0a"/>
+            <g transform="translate(150,200)" stroke="#4a9a5a" fill="none" opacity="0.55">
+              <circle r="128" stroke-width="0.5"/><circle r="82" stroke-width="0.9"/><circle r="40" stroke-width="1.3"/>
+              <polygon points="0,-112 97,56 -97,56" stroke-width="0.8"/>
+              <polygon points="0,112 97,-56 -97,-56" stroke-width="0.8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="art-tile-label">Earth Witness, 2021</div>
+      </div>
+      <div class="art-tile">
+        <div class="art-tile-placeholder">
+          <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="400" fill="#0f0a16"/>
+            <g transform="translate(150,200)" stroke="#9a4aba" fill="none" opacity="0.55">
+              <circle r="128" stroke-width="0.5"/><circle r="80" stroke-width="0.9"/><circle r="38" stroke-width="1.4"/>
+              <polygon points="0,-112 97,56 -97,56" stroke-width="0.8"/>
+              <polygon points="0,112 97,-56 -97,-56" stroke-width="0.8"/>
+              <line x1="-128" y1="0" x2="128" y2="0" stroke-width="0.4"/>
+              <line x1="0" y1="-128" x2="0" y2="128" stroke-width="0.4"/>
+            </g>
+            <ellipse cx="150" cy="198" rx="10" ry="12" fill="#d090ff" opacity="0.35"/>
+          </svg>
+        </div>
+        <div class="art-tile-label">Psychedelic Healing, 2020</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-heading">The Art of TOOL</h2>
+  <div class="art-grid-wrap" style="margin-top:8px;">
+    <div class="art-grid">
+      <div class="art-tile" style="aspect-ratio:1">
+        <div class="art-tile-placeholder">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="300" fill="#0a0c14"/>
+            <g transform="translate(150,150)" stroke="#c9a96e" fill="none" opacity="0.5">
+              <circle r="120" stroke-width="0.5"/><circle r="75" stroke-width="0.9"/><circle r="36" stroke-width="1.3"/>
+              <polygon points="0,-104 90,52 -90,52" stroke-width="0.8"/>
+              <polygon points="0,104 90,-52 -90,-52" stroke-width="0.8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="art-tile-label">Study for the Great Turn, 2020</div>
+      </div>
+      <div class="art-tile" style="aspect-ratio:1">
+        <div class="art-tile-placeholder">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="300" fill="#0e0810"/>
+            <g transform="translate(150,150)" stroke="#ba4a9a" fill="none" opacity="0.55">
+              <circle r="118" stroke-width="0.5"/><circle r="72" stroke-width="0.9"/><circle r="34" stroke-width="1.4"/>
+              <polygon points="0,-102 88.3,51 -88.3,51" stroke-width="0.8"/>
+              <polygon points="0,102 88.3,-51 -88.3,-51" stroke-width="0.8"/>
+              <line x1="-118" y1="0" x2="118" y2="0" stroke-width="0.4"/>
+              <line x1="0" y1="-118" x2="0" y2="118" stroke-width="0.4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="art-tile-label">Bardo Being, 2002</div>
+      </div>
+      <div class="art-tile" style="aspect-ratio:1">
+        <div class="art-tile-placeholder">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="300" fill="#070a0e"/>
+            <g transform="translate(150,150)" stroke="#3a7aba" fill="none" opacity="0.55">
+              <circle r="118" stroke-width="0.5"/><circle r="72" stroke-width="0.9"/><circle r="34" stroke-width="1.4"/>
+              <polygon points="0,-100 86.6,50 -86.6,50" stroke-width="0.8"/>
+              <polygon points="0,100 86.6,-50 -86.6,-50" stroke-width="0.8"/>
+            </g>
+            <circle cx="150" cy="150" r="6" fill="#6aaafa" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="art-tile-label">Psychic Energy System, 1980</div>
+      </div>
+      <div class="art-tile" style="aspect-ratio:1">
+        <div class="art-tile-placeholder">
+          <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="300" fill="#0c0c0a"/>
+            <g transform="translate(150,150)" stroke="#c9a96e" fill="none" opacity="0.5">
+              <circle r="118" stroke-width="0.5"/><circle r="72" stroke-width="0.8"/><circle r="34" stroke-width="1.3"/>
+              <polygon points="0,-102 88.3,51 -88.3,51" stroke-width="0.7"/>
+              <polygon points="0,102 88.3,-51 -88.3,-51" stroke-width="0.7"/>
+              <line x1="-118" y1="0" x2="118" y2="0" stroke-width="0.3"/>
+              <line x1="0" y1="-118" x2="0" y2="118" stroke-width="0.3"/>
+            </g>
+            <ellipse cx="150" cy="148" rx="9" ry="11" fill="#ffe8a0" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="art-tile-label">Mystic Eye, 2018</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="testimonials-wrap">
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-quote normal">
+        <p>The Chapel of Sacred Mirrors and the work of [Artist] provide me with something so special that at times it leaves me breathless and awestruck as if the divine had provided the art itself.</p>
+      </div>
+      <div class="testimonial-author">Fred Alan Wolf, Ph.D.</div>
+      <div class="testimonial-role">physicist and national book award winning author of The Dreaming Universe, The Spiritual Universe, Mind into Matter, and Matter into Feeling</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote normal">
+        <p>It is the light that is sublime in [Artist]'s work, which is the most important innovation in religious light since the Baroque, and that makes the mundane beings in them seem sublime, in every realistic detail of their exquisite being.</p>
+      </div>
+      <div class="testimonial-author">Donald Kuspit</div>
+      <div class="testimonial-role">professor of Art History and Philosophy, SUNY at Stony Brook, contributing editor and critic for Artforum</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote large">
+        <p>[Artist] is seeing with my eyes.</p>
+      </div>
+      <div class="testimonial-author">Timothy Leary</div>
+      <div class="testimonial-role">Philosopher and author</div>
+    </div>
+  </div>
+</div>
+
+<div class="newsletter-band">
+  <p>Stay connected. Join the mailing list.</p>
+  <form onsubmit="return false;">
+    <input type="email" placeholder="Your email address" aria-label="Email address"/>
+    <button type="submit">Subscribe</button>
+  </form>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div style="height:28px;margin-bottom:8px;">
+        <svg width="180" height="28" viewBox="0 0 460 56" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="42" font-family="'Julius Sans One',sans-serif" font-size="38" fill="#f3f4f6" letter-spacing="3">[ARTIST NAME]</text>
+        </svg>
+      </div>
+      <div class="footer-social">
+        <a href="#" title="Instagram" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="#" title="Facebook" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" title="YouTube" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </a>
+        <a href="#" title="Twitter" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col desktop-only">
+      <div class="footer-eye-wrap">
+        <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width="1.2"/>
+          <ellipse cx="50" cy="50" rx="45" ry="22" fill="none" stroke="#fff" stroke-width="1.2"/>
+          <circle cx="50" cy="50" r="13" fill="#fff" opacity="0.9"/>
+          <circle cx="50" cy="50" r="5" fill="#1f2937"/>
+          <line x1="5" y1="50" x2="95" y2="50" stroke="#fff" stroke-width="0.8" opacity="0.6"/>
+          <line x1="50" y1="5" x2="50" y2="95" stroke="#fff" stroke-width="0.8" opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-links">
+        <a href="#">Use of Art</a>
+        <a href="#">Site Map</a>
+      </div>
+      <p class="footer-copy">Copyright &copy; 2025 [Artist Name]<br>All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('heroCanvas'),ctx=c.getContext('2d'),W,H,pts=[];
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;build()}
+  function build(){pts=[];var n=Math.floor(W*H/13000);for(var i=0;i<n;i++)pts.push({cx:Math.random()*W,cy:Math.random()*H,a:Math.random()*Math.PI*2,r:30+Math.random()*110,s:0.0003+Math.random()*0.0005,op:0.08+Math.random()*0.28,sz:0.3+Math.random()*1.1})}
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#050510';ctx.fillRect(0,0,W,H);
+    var grd=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,H*0.55);
+    grd.addColorStop(0,'rgba(30,78,216,0.2)');grd.addColorStop(1,'rgba(5,5,16,0)');
+    ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+    var cx=W/2,cy=H/2;
+    [H*.11,H*.2,H*.3,H*.41,H*.53].forEach(function(r,i){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='rgba(201,169,110,'+(0.05+i*0.016)+')';ctx.lineWidth=0.6;ctx.stroke()});
+    [0,1,2].forEach(function(i){ctx.save();ctx.translate(cx,cy);ctx.rotate(t*0.00006*(i%2===0?1:-1));var s=H*.27;ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(s*.866,s*.5);ctx.lineTo(-s*.866,s*.5);ctx.closePath();ctx.strokeStyle='rgba(201,169,110,0.07)';ctx.lineWidth=0.6;ctx.stroke();ctx.restore()});
+    pts.forEach(function(p){p.a+=p.s;ctx.beginPath();ctx.arc(p.cx+Math.cos(p.a)*p.r,p.cy+Math.sin(p.a)*p.r*.5,p.sz,0,Math.PI*2);ctx.fillStyle='rgba(201,169,110,'+p.op+')';ctx.fill()});
+    requestAnimationFrame(draw);
+  }
+  resize();requestAnimationFrame(draw);
+  window.addEventListener('resize',resize,{passive:true});
+})();
+
+(function(){
+  var c=document.getElementById('entheonCanvas'),ctx=c.getContext('2d'),t=0;
+  function resize(){c.width=c.offsetWidth}resize();
+  window.addEventListener('resize',resize,{passive:true});
+  function draw(){
+    var W=c.width,H=c.height;
+    ctx.fillStyle='#050510';ctx.fillRect(0,0,W,H);
+    var grd=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,H*.7);
+    grd.addColorStop(0,'rgba(201,169,110,0.12)');grd.addColorStop(1,'rgba(5,5,16,0)');
+    ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+    var cx=W/2,cy=H/2;
+    [H*.08,H*.16,H*.26,H*.37].forEach(function(r,i){
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(t*0.0002*(i%2===0?1:-1));
+      ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.strokeStyle='rgba(201,169,110,'+(0.08+i*.025)+')';ctx.lineWidth=0.8;ctx.stroke();
+      ctx.beginPath();var s=r*.87;ctx.moveTo(0,-s);ctx.lineTo(s*.866,s*.5);ctx.lineTo(-s*.866,s*.5);ctx.closePath();ctx.strokeStyle='rgba(201,169,110,0.05)';ctx.lineWidth=0.5;ctx.stroke();
+      ctx.restore();
+    });
+    t++;requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+(function(){
+  var btn=document.getElementById('menuBtn'),cl=document.getElementById('menuClose'),menu=document.getElementById('slide-menu'),ov=document.getElementById('overlay');
+  function open(){menu.classList.add('open');ov.classList.add('open');document.body.style.overflow='hidden'}
+  function shut(){menu.classList.remove('open');ov.classList.remove('open');document.body.style.overflow=''}
+  btn.addEventListener('click',open);cl.addEventListener('click',shut);ov.addEventListener('click',shut);
+})();
+
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.style.boxShadow=window.scrollY>10?'0 2px 12px rgba(0,0,0,0.08)':'';},{passive:true});
+})();
+</script>
+</body>
+</html>
